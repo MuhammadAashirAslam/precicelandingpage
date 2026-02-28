@@ -1,0 +1,73 @@
+<!-- Footer -->
+<footer class="precice-footer">
+  <!-- Built by the community -->
+  <div class="contributors-section">
+    <div class="container">
+      <h3 class="contributors-title">Built by the community</h3>
+      <div class="contributors-grid" id="contributorsGrid">
+        <!-- Avatars loaded via GitHub API -->
+      </div>
+      <div class="text-center mt-3">
+        <a href="https://github.com/precice/precice/graphs/contributors" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+          All contributors <i class="fa-solid fa-chevron-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row footer-content-row">
+      <!-- Column 1 -->
+      <div class="col-12 col-md-auto text-center mb-4 mb-md-0 px-4">
+        <a href="https://precice.org/fundamentals-literature-guide.html" class="footer-link">Cite preCICE</a><br>
+        <a href="https://precice.org/community-contribute-to-precice.html" class="footer-link">Contribute</a><br>
+        <a href="https://precice.org/community-support-precice.html" class="footer-link">Get support</a><br>
+        <a href="https://precice.org/community-training.html" class="footer-link">Get training</a>
+      </div>
+      <!-- Column 2 -->
+      <div class="col-12 col-md-auto text-center mb-4 mb-md-0 px-4">
+        <a href="https://precice.discourse.group" class="footer-link">Forum on Discourse</a><br>
+        <a href="https://github.com/precice" class="footer-link">preCICE on GitHub</a><br>
+        <a href="https://precice.org/fundamentals-license.html" class="footer-link">License</a><br>
+        <a href="https://precice.org/about.html" class="footer-link">Impressum / Legal</a>
+      </div>
+      <!-- Column 3 -->
+      <div class="col-12 col-md-auto text-center px-4">
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">
+          <img src="https://i.creativecommons.org/l/by/4.0/88x31.png" alt="CC BY 4.0" class="mb-2">
+        </a>
+        <p class="footer-dates">Page last updated: Feb 24, 2026<br>Site last updated: Feb 26, 2026</p>
+      </div>
+    </div>
+    <div class="text-center mt-3">
+      <p class="no-cookies"><i class="fa-solid fa-cookie-bite"></i> This website does not use cookies</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Fetch GitHub contributors for precice/precice
+  (function() {
+    fetch('https://api.github.com/repos/precice/precice/contributors?per_page=40')
+      .then(function(res) { return res.json(); })
+      .then(function(contributors) {
+        var grid = document.getElementById('contributorsGrid');
+        if (!Array.isArray(contributors)) return;
+        contributors.forEach(function(c) {
+          var a = document.createElement('a');
+          a.href = c.html_url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'contributor-avatar';
+          a.title = c.login;
+          var img = document.createElement('img');
+          img.src = c.avatar_url + '&s=64';
+          img.alt = c.login;
+          img.loading = 'lazy';
+          a.appendChild(img);
+          grid.appendChild(a);
+        });
+      })
+      .catch(function() {});
+  })();
+</script>

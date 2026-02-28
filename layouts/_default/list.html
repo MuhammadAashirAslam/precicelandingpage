@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="container py-5">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <ul class="list-unstyled mt-4">
+        {{ range .Pages }}
+        <li class="mb-2">
+            <a href="{{ .Permalink }}" class="text-decoration-none">{{ .Title }}</a>
+            {{ if .Description }}<p class="text-muted small mb-0">{{ .Description }}</p>{{ end }}
+        </li>
+        {{ end }}
+    </ul>
+</div>
+{{ end }}

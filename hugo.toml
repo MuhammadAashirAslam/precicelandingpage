@@ -1,0 +1,6 @@
+baseURL = 'https://precice.org/'
+languageCode = 'en-us'
+title = 'preCICE - The Coupling Library'
+
+[params]
+  description = "preCICE (Precise Code Interaction Coupling Environment) is an open-source coupling library for partitioned simulations of multi-physics scenarios."
